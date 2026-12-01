@@ -1,4 +1,5 @@
 const bcrypt    = require('bcrypt');
+const jwt       = require('jsonwebtoken'); 
 const UserModel = require("../Modules/User");
 
 const signup = async(req, res) => {
@@ -23,6 +24,29 @@ const signup = async(req, res) => {
 
 }
 
+const login = async(req, res) => {
+    // try{
+        const { email,password} = req.body; 
+        const User              =  await UserModel.findOne({email});
+        let  errorMsg           = 'Authorization Failed, Email Or Password is InCorrect';
+        if(!User)
+        {
+            return res.status(403).json({message : errorMsg, success : false});
+        }
+        const bVldtPwd  = await bcrypt.compare(password,User.password);
+        if(!bVldtPwd)
+        {
+            return res.status(403).json({message : errorMsg, success : false});
+        }
+        const jwttoken  = jwt.sign({email: User.email, _id:User._Id}, process.env.JWT_SECRET, {expiresIn : '24h'});
+        return res.status(403).json({ message : "Login SuccessFully", success : false, jwttoken, email, name: User.name});
+    // }catch(err){
+    //         res.status(500)
+    //         .json({message : 'Internal Server Error, Login Failed', success : false})    
+    // }
+}
+
 module.exports = {
-    signup
+    signup,
+    login
 }
