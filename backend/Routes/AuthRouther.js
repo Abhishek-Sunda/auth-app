@@ -7,4 +7,5 @@ const router = require('express').Router();
 router.post('/signup', signValidation, signup);
 
 router.post('/login',  loginValidation, login);
+
 module.exports = router; 
