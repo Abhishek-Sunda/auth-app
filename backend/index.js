@@ -10,6 +10,7 @@ require('./Modules/db');
 
 const PORT = process.env.PORT || 8080;
 
+// for Testing Only 
 app.get('/ping',(req,res) =>{
     res.send('ping sucessfully');
 });
