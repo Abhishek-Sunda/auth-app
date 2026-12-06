@@ -46,6 +46,7 @@ const login = async(req, res) => {
      }
 }
 
+// Exported Function 
 module.exports = {
     signup,
     login
