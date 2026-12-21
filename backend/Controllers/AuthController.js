@@ -26,7 +26,7 @@ const signup = async(req, res) => {
 
 
 const login = async(req, res) => {
-     try{
+    try{
         const { email,password} = req.body; 
         const User              =  await UserModel.findOne({email});
         let  errorMsg           = 'Authorization Failed, Email Or Password is InCorrect';
@@ -37,14 +37,23 @@ const login = async(req, res) => {
         const bVldtPwd  = await bcrypt.compare(password,User.password);
         if(!bVldtPwd)
         {
-            return res.status(403).json({message : errorMsg, success : false});
+            return res.status(403)
+            .json({
+                    message : errorMsg, 
+                    success : false
+                });
         }
-        const jwttoken  = jwt.sign({email: User.email, _id:User._Id}, process.env.JWT_SECRET, {expiresIn : '24h'});
-        return res.status(403).json({ message : "Login SuccessFully", success : false, jwttoken, email, name: User.name});
-     }catch(err){
-             res.status(500)
-            .json({message : 'Internal Server Error, Login Failed', success : false})   
-     }
+        const jwttoken  = jwt.sign(
+                            {email: User.email,_id:User._Id}, 
+                            process.env.JWT_SECRET, 
+                            {expiresIn : '24h'}
+                        );
+        return res.status(200).json({ message : "Login SuccessFully", success : false, jwttoken, email, name: User.name});
+    }
+    catch(err)
+    {
+        res.status(500).json({message : 'Internal Server Error, Login Failed', success : false})   
+    }
 }
 
 // Exported Function 

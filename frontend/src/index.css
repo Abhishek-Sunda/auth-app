@@ -1,0 +1,49 @@
+*,
+::before,
+::after
+{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+label{
+    font-size: 20px;
+}
+
+html,
+body{
+    height: 100%;
+    width: 100%
+}
+
+body{
+    display: flex;<div className='container'>
+            <h1>Login</h1>
+            <form>
+                <div>
+                    <label htmlFor='name'>Name</label>
+                    <input type="text" name='name'  placeholder='Enter Your Name' autoFocus/>
+                </div>
+                <div>
+                    <label htmlFor='email'>Email</label>
+                    <input type="email" name='email'  placeholder='Enter Your Email' autoFocus />
+                </div>
+                <div>
+                    <label htmlFor='password'>Password</label>
+                    <input type="password" name='password'  placeholder='Enter Your Password' autoFocus />
+                </div>
+            </form>
+        </div>
+    justify-content: center;
+    align-items: center;
+}
+
+.container{
+    background-color: #FFF;
+    padding: 32px 48px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 8px 8px 24px 0px rgba(66, 68, 90, 1);
+}
